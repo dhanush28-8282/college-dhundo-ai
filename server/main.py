@@ -1,48 +1,59 @@
-from flask import Flask, request, jsonify
-import requests
-import os
-from flask_cors import CORS
-from dotenv import load_dotenv
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-load_dotenv()
+from core.config import settings
+from routers import (
+    health,
+    chat,
+    recommend,
+    cutoff,
+    placements,
+    compare,
+    upload,
+    users,
+    colleges,
+    saved,
+)
 
-app = Flask(__name__)
-CORS(app)  # Allow React frontend to call Flask API
+app = FastAPI(title=settings.APP_NAME)
 
-api_key = os.getenv("OPENROUTER_API_KEY")  # Your OpenRouter API key
-openrouter_url = "https://openrouter.ai/api/v1/chat/completions"
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.ALLOWED_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-@app.route('/chat', methods=['POST'])
-def chat():
-    data = request.get_json()
-    user_message = data.get("message")
+# Routers
+app.include_router(health.router)
+app.include_router(chat.router)
+app.include_router(recommend.router)
+app.include_router(cutoff.router)
+app.include_router(placements.router)
+app.include_router(compare.router)
+app.include_router(upload.router)
+app.include_router(users.router)
+app.include_router(colleges.router)
+app.include_router(saved.router)
 
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
-    }
-
-    payload = {
-        "model": "deepseek/deepseek-chat-v3-0324:free",
-        "messages": [
-            {"role": "system", "content": "You are a helpful college admission assistant."},
-            {"role": "user", "content": user_message}
+@app.get("/")
+def root():
+    return {
+        "app": settings.APP_NAME,
+        "status": "ok",
+        "routes": [
+            "/health/ping",
+            "/chat",
+            "/recommend",
+            "/cutoff/predict",
+            "/placements/insights",
+            "/compare",
+            "/upload",
+            "/users/register",
+            "/users/{user_id}",
+            "/colleges/",
+            "/colleges/{college_id}",
+            "/saved/{user_id}",
         ],
-        "max_tokens": 200,
-        "temperature": 0.3
     }
-
-    try:
-        response = requests.post(openrouter_url, headers=headers, json=payload)
-        if response.status_code == 200:
-            reply = response.json()["choices"][0]["message"]["content"]
-            return jsonify({"reply": reply})
-        else:
-            print(f"❌ API Error {response.status_code}: {response.text}")
-            return jsonify({"error": f"API error {response.status_code}: {response.text}"}), response.status_code
-    except Exception as e:
-        print("❌ Request failed with error:", e)
-        return jsonify({"error": str(e)}), 500
-
-if __name__ == "__main__":
-    app.run(debug=True)

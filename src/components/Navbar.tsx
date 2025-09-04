@@ -1,24 +1,21 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import './Navbar.css';
-import logo from '../assets/logo.png'; // adjust path as needed
 
-function Navbar() {
+const Navbar: React.FC = () => {
   return (
-    <nav className="navbar">
-      <div className="navbar-brand">
-        <img src={logo} alt="College Dhundo AI Logo" className="logo" />
-        <h2 className="animated-gradient-text">College Dhundo AI</h2>
+    <header className="cd-navbar">
+      <div className="cd-container">
+        <div className="logo">College Dhundo <span className="accent">AI</span></div>
+        <nav className="navlinks">
+          <Link to="/" className="navlink">Home</Link>
+          <Link to="/chat" className="navlink">Chat</Link>
+          <Link to="/features" className="navlink">Features</Link>
+          <Link to="/about" className="navlink">About</Link>
+          <Link to="/contact" className="navlink">Contact</Link>
+        </nav>
       </div>
-      <div className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/chat">ChatBot</Link>
-        <Link to="/features">Features</Link>
-        <Link to="/about">About</Link>
-        <Link to="/contact">Contact</Link>
-      </div>
-    </nav>
+    </header>
   );
-}
+};
 
 export default Navbar;

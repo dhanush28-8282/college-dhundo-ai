@@ -1,66 +1,71 @@
-.navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 2rem;
-    background: linear-gradient(to right, #0b1c3a, #04338b);
-    color: white;
-    flex-wrap: wrap;
-  }
-  
-  .navbar-brand {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  
-  .logo {
-    height: 40px;
-    width: auto;
-  }
-  
-  @keyframes navGradientFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+:root {
+  --bg: #ffffff;
+  --panel: #f7f7f8;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent: #6366f1;
+  --border: #e6e7ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --panel: #081018;
+    --text: #e6eef8;
+    --muted: #9aa6b2;
+    --accent: #7c83ff;
+    --border: #172033;
   }
 }
 
-.nav-links a {
-  margin: 0 1rem;
-  font-weight: 600;
-  position: relative;
-  display: inline-block;
-  background: linear-gradient(270deg, #22c55e, #38bdf8, #22c55e, #84cc16, #3b82f6);
-  background-size: 400% 400%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: navGradientFlow 6s ease infinite;
+.cd-navbar {
+  background: transparent;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.cd-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.logo .accent {
+  color: var(--accent);
+  margin-left: 6px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.navlink {
   text-decoration: none;
-  transition: all 0.3s ease;
+  color: var(--muted);
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: all 150ms ease;
 }
 
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(to right, #22c55e, #38bdf8, #84cc16);
-  transition: width 0.3s ease;
-  border-radius: 1px;
-}
-
-.nav-links a:hover::after {
-  width: 100%;
-}
-.nav-links a:hover {
-  text-shadow: 0 0 6px #38bdf8aa, 0 0 12px #22c55e66;
+.navlink:hover {
+  color: var(--text);
+  background: rgba(99,102,241,0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
 }
