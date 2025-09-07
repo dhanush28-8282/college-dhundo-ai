@@ -6,7 +6,7 @@ import cohere
 load_dotenv()
 api_key = os.getenv("COHERE_API_KEY")
 
-print("🔑 Loaded Cohere API Key:", api_key)
+print("🔑 Cohere API Key loaded." if api_key else "🔑 Cohere API Key not found!")
 
 # Instantiate the Cohere client
 co = cohere.Client(api_key)
