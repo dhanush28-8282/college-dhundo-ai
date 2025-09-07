@@ -43,8 +43,8 @@ class College(BaseModel):
     fees_per_year: int
     ranking: int
     branches: List[str]
-    cutoffs: Dict[str, Dict[str, float]]
-    placements: Dict[str, float]
+    cutoffs: Optional[Dict[str, Dict[str, float]]] = None
+    placements: Optional[Dict[str, float]] = None
 
 class SavedCollegeBase(BaseModel):
     user_id: int

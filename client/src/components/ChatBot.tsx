@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import "./ChatBot.css";
 
 type Message = {
@@ -12,7 +14,7 @@ const Chat: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       from: "bot",
-      text: "Hi! I am College Dhundo AI. How can I help you today?",
+      text: "Hi! I am **College Dhundo AI** 🤖\n\nHow can I help you today?",
       id: "init",
     },
   ]);
@@ -21,11 +23,15 @@ const Chat: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const messagesRef = useRef<HTMLDivElement | null>(null);
 
+  // ✅ Fixed scrolling
   useEffect(() => {
-    if (messagesRef.current) {
-      messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
-    }
-  }, [messages, sending]);
+    const scrollToBottom = () => {
+      if (messagesRef.current) {
+        messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
+      }
+    };
+    requestAnimationFrame(scrollToBottom);
+  }, [messages]);
 
   const sendMessage = async () => {
     const text = input.trim();
@@ -127,7 +133,11 @@ const Chat: React.FC = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
-                <div className="bubble">{msg.text}</div>
+                <div className="bubble">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    {msg.text}
+                  </ReactMarkdown>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -140,10 +150,7 @@ const Chat: React.FC = () => {
               placeholder="Type your question and press Enter..."
               disabled={sending}
             />
-            <button
-              onClick={sendMessage}
-              disabled={sending || !input.trim()}
-            >
+            <button onClick={sendMessage} disabled={sending || !input.trim()}>
               {sending ? "..." : "Send"}
             </button>
           </div>
